@@ -1,0 +1,31 @@
+int a;
+int b;
+int c;
+int d;
+int unused;
+
+a = 10;
+b = 20;
+
+// 1. 代数简化测试 (Algebraic Simplification)
+// 优化器应将 x + 0 优化为 x
+c = a + 0; 
+write(c); // 应输出 10
+
+// 优化器应将 x * 1 优化为 x
+d = b * 1;
+write(d); // 应输出 20
+
+// 优化器应将 x * 0 优化为 0
+c = b * 0;
+write(c); // 应输出 0
+
+// 2. 复杂表达式简化
+// (a + 0) * 1 应该被多重简化
+d = (a + 0) * 1;
+write(d); // 应输出 10
+
+// 3. 死代码消除测试 (Dead Code Elimination)
+// 下面的计算会生成临时变量，但其结果 'unused' 从未被 write 或 read
+// 理想情况下，中间产生的临时变量赋值指令会被优化器移除
+unused = a + b * 2;
